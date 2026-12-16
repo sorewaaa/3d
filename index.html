@@ -3,175 +3,217 @@
 <head>
 <meta charset="utf-8">
 <title>Учёт 3D-печати: калькулятор себестоимости</title>
-<meta name="claude:search" content="Калькулятор себестоимости 3D-печати для FDM-принтеров, например Bambu Lab A1. Считает пластик, электричество, амортизацию, работу, брак и наценку, показывает цену продажи и прибыль. Сохраняет расчёты в браузере. Похож на сервис «Учёт 3D».">
+<meta name="claude:search" content="Понятный калькулятор себестоимости 3D-печати для новичков: простой и подробный режимы, профили принтеров Bambu Lab, пластик, электричество, амортизация, брак, наценка. Показывает цену продажи и прибыль, сохраняет расчёты в браузере. Похож на «Учёт 3D».">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{--bg:#f5f6f8;--card:#fff;--tx:#1b1f27;--mu:#6b7280;--bd:#e3e6ec;--ac:#16a34a;--ac2:#dcfce7;--in:#f9fafb;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111418;--card:#1a1f26;--tx:#e8eaee;--mu:#9aa3b2;--bd:#2b323c;--ac:#4ade80;--ac2:#14321f;--in:#12161c;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#111418;--card:#1a1f26;--tx:#e8eaee;--mu:#9aa3b2;--bd:#2b323c;--ac:#4ade80;--ac2:#14321f;--in:#12161c;color-scheme:dark}
+:root{--bg:#f3f5f9;--card:#fff;--tx:#1a2030;--mu:#667085;--bd:#e4e8f0;--ac:#2563eb;--ac2:#e8efff;--in:#f7f8fb;--ok:#15803d;--okb:#e3f6e9;--wr:#b45309;--wrb:#fff3df;--sh:0 1px 3px rgba(20,30,60,.08);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f131a;--card:#181e28;--tx:#e8ebf2;--mu:#9aa4b5;--bd:#293140;--ac:#6b9bff;--ac2:#1d2a4a;--in:#121720;--ok:#5fd68a;--okb:#12301d;--wr:#f5b95a;--wrb:#3a2a10;--sh:none;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f131a;--card:#181e28;--tx:#e8ebf2;--mu:#9aa4b5;--bd:#293140;--ac:#6b9bff;--ac2:#1d2a4a;--in:#121720;--ok:#5fd68a;--okb:#12301d;--wr:#f5b95a;--wrb:#3a2a10;--sh:none;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-header{padding:16px;max-width:1000px;margin:auto}
-h1{font-size:22px;margin:0}
-header p{margin:4px 0 0;color:var(--mu);font-size:14px}
-main{max-width:1000px;margin:auto;padding:0 16px 32px;display:grid;gap:16px;grid-template-columns:1fr}
-@media(min-width:800px){main{grid-template-columns:1.2fr 1fr;align-items:start}.res{position:sticky;top:12px}}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
-.card h2{font-size:15px;margin:0 0 10px;color:var(--ac)}
-.row{display:grid;grid-template-columns:1fr 120px;gap:8px;align-items:center;margin-bottom:8px}
-.row label{font-size:14px;display:flex;align-items:center;gap:6px}
-.row .u{color:var(--mu);font-size:12px}
-input{width:100%;padding:9px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--in);color:var(--tx);font:inherit}
-input:focus{outline:2px solid var(--ac);border-color:transparent}
-.tm{display:flex;gap:6px}
-.q{position:relative;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;flex:none;border-radius:50%;background:var(--ac2);color:var(--ac);font-size:12px;font-weight:700;cursor:help;outline:none}
-.q .t{display:none;position:absolute;left:0;top:24px;width:240px;max-width:70vw;padding:9px 11px;background:var(--tx);color:var(--bg);border-radius:8px;font-size:13px;font-weight:400;line-height:1.35;z-index:5}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:90px}
+.wrap{max-width:1040px;margin:auto;padding:0 16px}
+header{padding:20px 0 8px}
+h1{font-size:26px;margin:0 0 4px}
+.sub{margin:0 0 14px;color:var(--mu)}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:3px}
+.seg button{border:0;background:none;color:var(--mu);padding:8px 18px;border-radius:9px;font:inherit;font-weight:600;cursor:pointer}
+.seg button.on{background:var(--ac);color:#fff}
+main{display:grid;gap:16px;grid-template-columns:1fr;margin-top:14px}
+@media(min-width:860px){main{grid-template-columns:1.25fr 1fr;align-items:start}#res{position:sticky;top:12px}body{padding-bottom:30px}#bar{display:none!important}}
+.hello{background:var(--ac2);border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:var(--sh);counter-increment:st}
+#form{counter-reset:st}
+.ch{display:flex;gap:12px;margin-bottom:12px}
+.n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ac);color:#fff;font-weight:700;display:grid;place-items:center}
+.n:before{content:counter(st)}
+.ch h2{margin:0;font-size:17px}
+.ch p{margin:2px 0 0;font-size:13px;color:var(--mu)}
+.grid{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:520px){.grid{grid-template-columns:1fr 1fr}}
+.fld label{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;margin-bottom:5px}
+.fld small{display:block;color:var(--mu);font-size:12px;margin-top:4px}
+.inp{position:relative;flex:1}
+.inp em{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--mu);font-size:13px;pointer-events:none}
+.inp2{display:flex;gap:8px}
+input,select{width:100%;padding:12px 44px 12px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--in);color:var(--tx);font:inherit;font-size:16px}
+select,input[type=text]{padding-right:12px}
+input:focus,select:focus{outline:2px solid var(--ac);border-color:transparent}
+.q{position:relative;display:inline-grid;place-items:center;width:18px;height:18px;flex:none;border-radius:50%;background:var(--ac2);color:var(--ac);font-size:12px;font-weight:700;cursor:help;outline:none}
+.q .t{display:none;position:absolute;left:-8px;top:24px;width:260px;max-width:78vw;padding:10px 12px;background:var(--tx);color:var(--bg);border-radius:10px;font-size:13px;font-weight:400;line-height:1.4;z-index:9}
+.fld:nth-child(even) .q .t{left:auto;right:-8px}
 .q:hover .t,.q:focus .t,.q.open .t{display:block}
-.big{font-size:30px;font-weight:700}
-.kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-.kpi div{background:var(--in);border-radius:10px;padding:10px}
-.kpi small{color:var(--mu);display:block;font-size:12px}
-.kpi b{font-size:18px}
-.kpi .hi{background:var(--ac2)}
-.br{margin:8px 0}
-.br .l{display:flex;justify-content:space-between;font-size:14px}
-.bar{height:6px;background:var(--in);border-radius:3px;overflow:hidden;margin-top:3px}
-.bar i{display:block;height:100%;background:var(--ac)}
-button{font:inherit;border:0;border-radius:10px;padding:10px 14px;cursor:pointer;background:var(--ac);color:#fff;font-weight:600}
-[data-theme="dark"] button,@media(prefers-color-scheme:dark){}
-button.g{background:var(--in);color:var(--tx);border:1px solid var(--bd)}
-.hist{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--bd);font-size:14px}
-.hist span{color:var(--mu);font-size:12px;display:block}
+body.simple .adv{display:none}
+.note{display:none;font-size:13px;color:var(--mu);padding:0 4px 14px}
+body.simple .note{display:block}
+.hero{text-align:center;padding:6px 0 14px}
+.hero small{color:var(--mu);font-size:13px}
+.price{font-size:42px;font-weight:800;line-height:1.1;color:var(--ac)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.pair div{background:var(--in);border-radius:12px;padding:10px 12px}
+.pair small{display:block;color:var(--mu);font-size:12px}
+.pair b{font-size:18px}
+.stack{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--in);margin:6px 0 10px}
+.stack i{display:block;height:100%}
+.lg{display:flex;align-items:center;gap:8px;font-size:14px;padding:3px 0}
+.lg s{width:10px;height:10px;border-radius:3px;flex:none}
+.lg span{flex:1}
+.lg b{font-weight:600}.lg u{text-decoration:none;color:var(--mu);width:38px;text-align:right}
+.adv-msg{border-radius:12px;padding:10px 12px;font-size:14px;margin:12px 0}
+.adv-msg.ok{background:var(--okb);color:var(--ok)}.adv-msg.wr{background:var(--wrb);color:var(--wr)}
 .btns{display:flex;gap:8px;flex-wrap:wrap}
-.hint{color:var(--mu);font-size:12px;margin-top:8px}
+button.p,button.g{font:inherit;font-weight:600;border-radius:10px;padding:11px 16px;cursor:pointer;border:1px solid var(--ac)}
+button.p{background:var(--ac);color:#fff}
+button.g{background:none;color:var(--tx);border-color:var(--bd)}
+h3{font-size:15px;margin:0 0 8px}
+.hist{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--bd);font-size:14px}
+.hist span{display:block;color:var(--mu);font-size:12px}
+.hint{color:var(--mu);font-size:12px;margin:8px 0 0}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--bd);z-index:8}
+#bar small{display:block;color:var(--mu);font-size:12px}#bar b{font-size:20px;color:var(--ac)}
 </style>
 </head>
-<body>
-<header><h1>🖨️ Учёт 3D-печати</h1><p>Считает себестоимость и цену модели. Значения по умолчанию подобраны для Bambu Lab A1 — поменяйте под себя.</p></header>
-<main>
+<body class="simple">
+<header><div class="wrap">
+<h1>🖨️ Учёт 3D-печати</h1>
+<p class="sub">Узнайте, сколько стоит напечатать модель и по какой цене её продавать</p>
+<div class="seg" id="mode"><button data-m="s" class="on">Простой</button><button data-m="a">Подробный</button></div>
+</div></header>
+<main class="wrap">
 <div id="form"></div>
-<div class="res">
- <div class="card">
-  <h2>Результат (за 1 шт.)</h2>
-  <div class="kpi">
-   <div><small>Себестоимость</small><b id="cost">0</b></div>
-   <div class="hi"><small>Цена продажи</small><b id="price">0</b></div>
-   <div><small>Прибыль с 1 шт.</small><b id="profit">0</b></div>
-   <div><small>Маржа</small><b id="margin">0%</b></div>
-  </div>
-  <div class="kpi">
-   <div><small>Вся партия: затраты</small><b id="tcost">0</b></div>
-   <div><small>Вся партия: выручка</small><b id="tprice">0</b></div>
-  </div>
-  <div id="brk"></div>
-  <div class="btns" style="margin-top:12px"><button id="save">Сохранить расчёт</button><button class="g" id="reset">Сбросить</button></div>
-  <p class="hint">Все данные хранятся только в вашем браузере.</p>
+<aside id="res">
+ <div class="card" style="counter-increment:none">
+  <div class="hero"><small>Цена продажи 1 шт.</small><div class="price" id="price">0</div></div>
+  <div class="pair"><div><small>Себестоимость</small><b id="cost">0</b></div><div><small>Ваша прибыль</small><b id="profit">0</b></div></div>
+  <h3>Из чего складывается себестоимость</h3>
+  <div class="stack" id="stack"></div><div id="lg"></div>
+  <div class="adv-msg" id="msg"></div>
+  <div class="pair" id="batch"><div><small>Партия: затраты</small><b id="tcost">0</b></div><div><small>Партия: выручка</small><b id="tprice">0</b></div></div>
+  <div class="btns"><button class="p" id="save">Сохранить расчёт</button><button class="g" id="reset">Сбросить</button></div>
+  <p class="hint">Данные хранятся только в этом браузере или приложении.</p>
  </div>
- <div class="card"><h2>Сохранённые расчёты</h2><div id="hist"></div></div>
-</div>
+ <div class="card" style="counter-increment:none"><h3>Сохранённые расчёты</h3><div id="hist"></div></div>
+</aside>
 </main>
+<div id="bar"><div><small>Цена продажи 1 шт.</small><b id="bp">0</b></div><button class="p" id="go">Подробнее ↑</button></div>
 <script>
-var G=[
-["Модель",[
-["name","Название","",  "Моя модель","Любое название, чтобы потом найти расчёт в списке.","text"],
-["weight","Вес модели","г",50,"Вес готовой детали. Показывается в слайсере (Bambu Studio) после нарезки."],
-["waste","Поддержки и отходы","г",5,"Материал, который уйдёт впустую: поддержки, юбка, прочистка сопла при смене цвета (purge). При одном цвете обычно 1–3 г, при многоцветной печати бывает больше самой детали."],
-["h","Время печати","ч",2,"Общее время из слайсера. Укажите часы и минуты."],
-["m","","мин",0,""],
-["qty","Количество в партии","шт.",1,"Сколько одинаковых изделий вы печатаете или продаёте. Расходы на подготовку делятся на все штуки."]]],
-["Материал",[
-["spoolPrice","Цена катушки","₽",1500,"Сколько вы заплатили за катушку филамента."],
-["spoolW","Вес пластика в катушке","г",1000,"Обычно 1000 г. У некоторых производителей 750 или 500 г."]]],
-["Электричество",[
-["power","Мощность принтера","Вт",100,"Средняя потребляемая мощность при печати. У Bambu A1 около 100 Вт (больше при нагреве, меньше при печати). Можно измерить розеточным ваттметром."],
-["tariff","Тариф","₽/кВт·ч",6,"Цена одного киловатт-часа по вашему счёту за электричество."]]],
-["Принтер",[
-["printerPrice","Цена принтера","₽",30000,"Сколько стоил принтер вместе с нужными добавками (AMS, пластины и т. д.)."],
-["life","Ресурс принтера","ч",4000,"Амортизация — это постепенное «списание» стоимости оборудования. Мы делим цену принтера на часы его работы, чтобы каждая печать оплачивала часть покупки. 3000–5000 ч — разумная оценка."],
-["wear","Износ расходников","₽/ч",5,"Сопла, печатная пластина, ремни, смазка, обдув. В среднем сколько это стоит за 1 час печати."]]],
-["Работа и упаковка",[
-["rate","Ваша ставка","₽/ч",300,"Сколько стоит час вашей работы. Если не хотите учитывать свой труд — поставьте 0."],
-["prep","Подготовка партии","мин",10,"Нарезка в слайсере, загрузка пластика, запуск. Делится на все штуки в партии."],
-["post","Постобработка 1 шт.","мин",5,"Снятие с пластины, удаление поддержек, зачистка, покраска — на одну штуку."],
-["pack","Упаковка 1 шт.","₽",10,"Коробка, плёнка, наклейка, открытка."]]],
-["Цена и риски",[
-["defect","Процент брака","%",5,"Доля неудачных печатей (отклеилось, спагетти). Их стоимость закладывается в цену удачных изделий. Для A1 обычно 2–10 %."],
-["markup","Наценка","%",100,"Насколько вы поднимаете цену над себестоимостью. 100 % — цена вдвое выше себестоимости. Наценка — это не то же самое, что маржа."],
-["fee","Комиссия и налоги","%",0,"Процент от цены продажи, который заберут маркетплейс, эквайринг или налог. Цена пересчитывается так, чтобы после вычета вы всё равно получили нужную наценку."],
-["cur","Валюта","","₽","Символ, который показывается рядом с суммами.","text"]]]
+var SEC=[
+{i:"🧊",t:"Ваша модель",d:"Эти данные показывает слайсер (Bambu Studio) после нарезки.",f:[
+["name","Название","","Моя модель","Любое имя, чтобы найти расчёт в списке.",1,"text"],
+["weight","Вес модели","г",50,"Вес готовой детали.",1,0,"Bambu Studio: после нарезки справа, строка с граммами"],
+["h","Время печати","ч",2,"Общее время печати из слайсера.",1,0,"Например, 2 ч 15 мин"],
+["m","","мин",0,"",1],
+["qty","Сколько штук","шт.",1,"Сколько одинаковых изделий вы печатаете. Время подготовки делится на все штуки.",1],
+["waste","Поддержки и отходы","г",5,"Материал, который уйдёт впустую: поддержки, юбка и прочистка сопла при смене цвета (purge). Для одного цвета обычно 1–3 г, для многоцветной печати может быть больше самой детали.",0,0,"Для одного цвета хватит 2–5 г"]]},
+{i:"🧵",t:"Пластик (филамент)",d:"Посмотрите на ценник или чек катушки.",f:[
+["spoolPrice","Цена катушки","₽",1500,"Сколько вы заплатили за одну катушку пластика.",1],
+["spoolW","Вес пластика в катушке","г",1000,"Обычно 1000 г. У некоторых производителей 750 или 500 г.",0,0,"Указан на упаковке"]]},
+{i:"⚡",t:"Электричество",d:"Принтер потребляет немного, но это тоже расход.",f:[
+["tariff","Тариф","₽/кВт·ч",6,"Цена одного киловатт-часа. Смотрите в квитанции или приложении энергосбыта.",1],
+["power","Мощность принтера","Вт",100,"Средняя мощность при печати. У Bambu A1 около 100 Вт. Точнее можно измерить ваттметром, который вставляется в розетку.",0]]},
+{i:"🖨️",t:"Принтер",d:"Принтер со временем изнашивается, эту стоимость тоже нужно учесть.",f:[
+["printer","Модель принтера","","Bambu Lab A1","Выберите принтер, мощность и цена подставятся сами. Любое значение можно поправить.",0,"printer"],
+["printerPrice","Цена принтера","₽",30000,"Сколько стоил принтер вместе с нужными добавками (AMS, пластины).",0],
+["life","Ресурс принтера","ч",4000,"Амортизация — это постепенное «списание» цены оборудования. Мы делим цену принтера на часы его работы, чтобы каждая печать оплачивала часть покупки. 3000–5000 ч — разумная оценка.",0],
+["wear","Износ расходников","₽/ч",5,"Сопла, печатная пластина, ремни, смазка. В среднем во сколько это обходится за 1 час печати.",0]]},
+{i:"🛠️",t:"Ваш труд и упаковка",d:"Если делаете на продажу, труд тоже стоит денег.",f:[
+["rate","Ваша ставка","₽/ч",300,"Сколько стоит час вашей работы. Если не хотите учитывать свой труд, поставьте 0.",0],
+["prep","Подготовка партии","мин",10,"Нарезка в слайсере, загрузка пластика, запуск. Делится на все штуки в партии.",0],
+["post","Постобработка 1 шт.","мин",5,"Снять с пластины, убрать поддержки, зачистить, покрасить — на одну штуку.",0],
+["pack","Упаковка 1 шт.","₽",10,"Коробка, плёнка, наклейка, открытка.",0]]},
+{i:"💰",t:"Цена и риски",d:"Сколько вы хотите заработать.",f:[
+["markup","Наценка","%",100,"Насколько цена выше себестоимости. 100 % значит, что цена вдвое больше себестоимости. Наценка — это не то же самое, что маржа (доля прибыли в цене).",1,0,"100 % — цена вдвое выше затрат"],
+["defect","Процент брака","%",5,"Доля неудачных печатей (отклеилось, «спагетти»). Их стоимость закладывается в цену удачных. Обычно 2–10 %.",0],
+["fee","Комиссия и налоги","%",0,"Процент от цены продажи, который заберёт маркетплейс или налог. Цена пересчитывается, чтобы вы всё равно получили нужную наценку.",0],
+["cur","Валюта","","₽","Символ рядом с суммами.",0,"text"]]}
 ];
-var S={},ST="p3d_s",HT="p3d_h";
+var PR=[["Bambu Lab A1",100,30000],["Bambu Lab A1 mini",80,20000],["Bambu Lab P1S",120,50000],["Bambu Lab X1C",130,70000],["Другой принтер",0,0]];
+var COL=["#2563eb","#f59e0b","#a855f7","#14b8a6","#ef4444","#22c55e","#94a3b8"];
+var S={},ST="p3d_s2",HT="p3d_h2";
 function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-function defaults(){var o={};G.forEach(function(g){g[1].forEach(function(f){o[f[0]]=f[3]})});return o}
+function defaults(){var o={mode:"s"};SEC.forEach(function(s){s.f.forEach(function(f){o[f[0]]=f[3]})});return o}
+function tip(t){return t?'<span class="q" tabindex="0">?<span class="t">'+t+'</span></span>':''}
 function build(){
- var h="";
- G.forEach(function(g){
-  h+='<div class="card"><h2>'+g[0]+'</h2>';
-  var i=0,fs=g[1];
-  for(i=0;i<fs.length;i++){
-   var f=fs[i];
-   if(f[0]==="h"){
-    h+='<div class="row"><label>'+f[1]+tip(f[4])+'</label><div class="tm"><input id="h" type="number" inputmode="decimal" min="0" step="any"><input id="m" type="number" inputmode="decimal" min="0" step="any" placeholder="мин"></div></div>';i++;continue}
-   var type=f[5]||"number";
-   h+='<div class="row"><label>'+f[1]+(f[2]?' <span class="u">'+f[2]+'</span>':'')+tip(f[4])+'</label><input id="'+f[0]+'" '+(type==="number"?'type="number" inputmode="decimal" min="0" step="any"':'type="text"')+'></div>';
-  }
-  h+='</div>';
+ var h='<div class="hello">👋 <b>Как пользоваться:</b> впишите вес и время печати из слайсера, цена посчитается сразу. Значком <b>?</b> отмечены непонятные слова: нажмите на него, и появится объяснение.</div>';
+ SEC.forEach(function(s){
+  var adv=s.f.every(function(f){return !f[5]});
+  h+='<section class="card'+(adv?' adv':'')+'"><div class="ch"><span class="n"></span><div><h2>'+s.i+' '+s.t+'</h2><p>'+s.d+'</p></div></div><div class="grid">';
+  s.f.forEach(function(f){
+   if(f[0]==="m")return;
+   var c='fld'+(f[5]?'':' adv'),help=f[7]?'<small>'+f[7]+'</small>':'';
+   if(f[0]==="h"){h+='<div class="'+c+'"><label>'+f[1]+tip(f[4])+'</label><div class="inp2"><div class="inp"><input id="h" type="number" inputmode="decimal" min="0" step="any"><em>ч</em></div><div class="inp"><input id="m" type="number" inputmode="decimal" min="0" step="any"><em>мин</em></div></div>'+help+'</div>';return}
+   var fld;
+   if(f[6]==="printer")fld='<select id="printer">'+PR.map(function(p){return'<option>'+p[0]+'</option>'}).join("")+'</select>';
+   else if(f[6]==="text")fld='<input id="'+f[0]+'" type="text">';
+   else fld='<div class="inp"><input id="'+f[0]+'" type="number" inputmode="decimal" min="0" step="any"><em>'+f[2]+'</em></div>';
+   h+='<div class="'+c+'"><label for="'+f[0]+'">'+f[1]+tip(f[4])+'</label>'+fld+help+'</div>';
+  });
+  h+='</div></section>';
  });
+ h+='<p class="note">ℹ️ Амортизация принтера, работа, брак и упаковка пока посчитаны по средним значениям для Bambu Lab A1. Чтобы настроить их под себя, включите «Подробный» режим.</p>';
  document.getElementById("form").innerHTML=h;
- document.querySelectorAll(".q").forEach(function(q){q.addEventListener("click",function(e){e.preventDefault();var o=q.classList.contains("open");document.querySelectorAll(".q.open").forEach(function(x){x.classList.remove("open")});if(!o)q.classList.add("open")})});
- document.addEventListener("click",function(e){if(!e.target.closest(".q"))document.querySelectorAll(".q.open").forEach(function(x){x.classList.remove("open")})});
 }
-function tip(t){return t?' <span class="q" tabindex="0">?<span class="t">'+t+'</span></span>':''}
-function fill(){for(var k in S){var e=document.getElementById(k);if(e)e.value=S[k]}}
+function fill(){for(var k in S){var e=document.getElementById(k);if(e)e.value=S[k]}setMode()}
+function setMode(){
+ var s=S.mode!=="a";document.body.classList.toggle("simple",s);
+ document.querySelectorAll("#mode button").forEach(function(b){b.classList.toggle("on",(b.dataset.m==="s")===s)});
+}
 function num(k){var v=parseFloat(S[k]);return isFinite(v)&&v>0?v:0}
-function fmt(x){return x.toLocaleString("ru-RU",{maximumFractionDigits:2,minimumFractionDigits:0})}
+function fmt(x){return x.toLocaleString("ru-RU",{maximumFractionDigits:2})}
 function calc(){
  var q=Math.max(1,num("qty")),hrs=num("h")+num("m")/60;
- var perG=num("spoolW")?num("spoolPrice")/num("spoolW"):0;
- var mat=(num("weight")+num("waste"))*perG;
+ var mat=(num("weight")+num("waste"))*(num("spoolW")?num("spoolPrice")/num("spoolW"):0);
  var el=hrs*num("power")/1000*num("tariff");
  var dep=num("life")?hrs*num("printerPrice")/num("life"):0;
- var wr=hrs*num("wear");
- var risk=(mat+el+dep+wr)*num("defect")/100;
- var lab=(num("prep")/q+num("post"))/60*num("rate");
- var pk=num("pack");
- var cost=mat+el+dep+wr+risk+lab+pk;
- var base=cost*(1+num("markup")/100),f=Math.min(num("fee"),95)/100;
- var price=base/(1-f);
- var profit=price-price*f-cost;
- return{q:q,cost:cost,price:price,profit:profit,margin:price?profit/price*100:0,
-  parts:[["Пластик",mat],["Электричество",el],["Амортизация принтера",dep],["Износ расходников",wr],["Запас на брак",risk],["Работа",lab],["Упаковка",pk]]};
+ var wr=hrs*num("wear"),risk=(mat+el+dep+wr)*num("defect")/100;
+ var lab=(num("prep")/q+num("post"))/60*num("rate"),pk=num("pack");
+ var cost=mat+el+dep+wr+risk+lab+pk,f=Math.min(num("fee"),95)/100;
+ var price=cost*(1+num("markup")/100)/(1-f),profit=price*(1-f)-cost;
+ return{q:q,cost:cost,price:price,profit:profit,margin:price?profit/price*100:0,has:num("weight")>0&&hrs>0,
+  parts:[["Пластик",mat],["Электричество",el],["Износ принтера (амортизация)",dep],["Расходники",wr],["Запас на брак",risk],["Ваш труд",lab],["Упаковка",pk]]};
 }
 function render(){
- var r=calc(),c=S.cur||"₽";
- var $=function(i,v){document.getElementById(i).textContent=v};
- $("cost",fmt(r.cost)+" "+c);$("price",fmt(r.price)+" "+c);$("profit",fmt(r.profit)+" "+c);$("margin",fmt(r.margin)+"%");
- $("tcost",fmt(r.cost*r.q)+" "+c);$("tprice",fmt(r.price*r.q)+" "+c);
- document.getElementById("brk").innerHTML=r.parts.map(function(p){var w=r.cost?p[1]/r.cost*100:0;
-  return '<div class="br"><div class="l"><span>'+p[0]+'</span><span>'+fmt(p[1])+' '+c+' · '+Math.round(w)+'%</span></div><div class="bar"><i style="width:'+w+'%"></i></div></div>'}).join("");
+ var r=calc(),c=" "+(S.cur||"₽"),$=function(i,v){document.getElementById(i).textContent=v};
+ $("price",fmt(r.price)+c);$("bp",fmt(r.price)+c);$("cost",fmt(r.cost)+c);$("profit",fmt(r.profit)+c);
+ $("tcost",fmt(r.cost*r.q)+c);$("tprice",fmt(r.price*r.q)+c);
+ document.getElementById("batch").style.display=r.q>1?"grid":"none";
+ var st="",lg="";
+ r.parts.forEach(function(p,i){var w=r.cost?p[1]/r.cost*100:0;
+  st+='<i style="width:'+w+'%;background:'+COL[i]+'"></i>';
+  if(p[1]>0)lg+='<div class="lg"><s style="background:'+COL[i]+'"></s><span>'+p[0]+'</span><b>'+fmt(p[1])+c+'</b><u>'+Math.round(w)+'%</u></div>'});
+ document.getElementById("stack").innerHTML=st;document.getElementById("lg").innerHTML=lg;
+ var m=document.getElementById("msg");
+ if(!r.has){m.className="adv-msg wr";m.textContent="👆 Начните с веса модели и времени печати из слайсера."}
+ else if(r.profit<=0){m.className="adv-msg wr";m.textContent="⚠️ С такой наценкой вы работаете без прибыли. Увеличьте наценку."}
+ else if(r.margin<25){m.className="adv-msg wr";m.textContent="⚠️ Прибыль небольшая. С учётом ремонта принтера и случайного брака лучше заложить побольше."}
+ else{m.className="adv-msg ok";m.textContent="✅ С каждой штуки вы зарабатываете "+fmt(r.profit)+c+" ("+Math.round(r.margin)+"% от цены)."}
 }
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function hist(){
  var H=load(HT,[]);
  document.getElementById("hist").innerHTML=H.length?H.map(function(x,i){
-  return '<div class="hist"><div>'+esc(x.s.name||"Без названия")+'<span>'+esc(x.d)+' · цена '+fmt(x.p)+' '+esc(x.s.cur||"₽")+'</span></div><div class="btns"><button class="g" data-o="'+i+'">Открыть</button><button class="g" data-x="'+i+'">✕</button></div></div>'}).join(""):'<p class="hint">Пока пусто. Нажмите «Сохранить расчёт».</p>';
+  return '<div class="hist"><div>'+esc(x.s.name||"Без названия")+'<span>'+esc(x.d)+' · цена '+fmt(x.p)+' '+esc(x.s.cur||"₽")+'</span></div><div class="btns"><button class="g" data-o="'+i+'">Открыть</button><button class="g" data-x="'+i+'" aria-label="Удалить">✕</button></div></div>'}).join(""):'<p class="hint">Пока пусто. Нажмите «Сохранить расчёт», чтобы вернуться к нему позже.</p>';
 }
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-build();
-S=Object.assign(defaults(),load(ST,{}));
-fill();render();hist();
-document.getElementById("form").addEventListener("input",function(e){if(e.target.id){S[e.target.id]=e.target.value;save(ST,S);render()}});
-document.getElementById("save").onclick=function(){
- var H=load(HT,[]),r=calc();
- H.unshift({s:Object.assign({},S),p:r.price,d:new Date().toLocaleDateString("ru-RU")});
- save(HT,H.slice(0,50));hist();
-};
-document.getElementById("reset").onclick=function(){S=defaults();save(ST,S);fill();render()};
+build();S=Object.assign(defaults(),load(ST,{}));fill();render();hist();
+document.getElementById("form").addEventListener("input",function(e){
+ var id=e.target.id;if(!id)return;S[id]=e.target.value;
+ if(id==="printer"){PR.forEach(function(p){if(p[0]===S.printer&&p[1]){S.power=p[1];S.printerPrice=p[2];fill()}})}
+ save(ST,S);render();
+});
+document.getElementById("form").addEventListener("click",function(e){
+ var q=e.target.closest(".q");var o=q&&q.classList.contains("open");
+ document.querySelectorAll(".q.open").forEach(function(x){x.classList.remove("open")});
+ if(q&&!o)q.classList.add("open");
+});
+document.getElementById("mode").addEventListener("click",function(e){var m=e.target.dataset.m;if(!m)return;S.mode=m;save(ST,S);setMode()});
+document.getElementById("go").onclick=function(){document.getElementById("res").scrollIntoView({behavior:"smooth"})};
+document.getElementById("save").onclick=function(){var H=load(HT,[]),r=calc();H.unshift({s:Object.assign({},S),p:r.price,d:new Date().toLocaleDateString("ru-RU")});save(HT,H.slice(0,50));hist()};
+document.getElementById("reset").onclick=function(){var m=S.mode;S=defaults();S.mode=m;save(ST,S);fill();render()};
 document.getElementById("hist").addEventListener("click",function(e){
- var H=load(HT,[]),o=e.target.getAttribute("data-o"),x=e.target.getAttribute("data-x");
- if(o!==null){S=Object.assign(defaults(),H[o].s);save(ST,S);fill();render();window.scrollTo(0,0)}
- if(x!==null){H.splice(x,1);save(HT,H);hist()}
+ var H=load(HT,[]),o=e.target.dataset.o,x=e.target.dataset.x;
+ if(o!==undefined){S=Object.assign(defaults(),H[o].s);save(ST,S);fill();render();window.scrollTo(0,0)}
+ if(x!==undefined){H.splice(x,1);save(HT,H);hist()}
 });
 </script>
 </body>
